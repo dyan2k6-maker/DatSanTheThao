@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "DatSanTheThao API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Meta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/meta"
+      }
+    },
+    {
+      "name": "Login (User)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"trongnghia@gmail.com\", \"password\": \"password\"}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "List Courts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/courts"
+      }
+    },
+    {
+      "name": "Court Availability",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/courts/1/availability?date=2026-12-20"
+      }
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer {{token}}"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courtId\": 1, \"subCourtId\": 1, \"date\": \"2026-12-21\", \"selectedSlots\": [\"18:00\"], \"paymentMethod\": \"cash\"}"
+        },
+        "url": "{{baseUrl}}/bookings"
+      }
+    },
+    {
+      "name": "Owner Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{baseUrl}}/owner/dashboard"
+      }
+    },
+    {
+      "name": "Admin Stats",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{baseUrl}}/admin/stats"
+      }
+    }
+  ]
+}
+
